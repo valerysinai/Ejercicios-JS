@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">📚</div>
+      <div>
+        <h2>Sistema de Biblioteca</h2>
+        <p>Registra libros y gestiona préstamos</p>
+      </div>
+    </div>
+
+    <!-- Registrar libro -->
+    <div class="section">
+      <div class="section-label">Registrar Libro</div>
+      <div class="input-grid">
+        <div class="full">
+          <input type="text" id="tituloLibro" placeholder="Título del libro">
+        </div>
+        <div class="full">
+          <input type="text" id="autorLibro" placeholder="Autor">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="registrarLibro()">Registrar Libro</button>
+    </div>
+
+    <!-- Seleccionar libro -->
+    <div class="section">
+      <div class="section-label">Seleccionar Libro</div>
+      <select id="libroSeleccionado"></select>
+      <div id="badgeEstado"></div>
+      <div class="btn-grid">
+        <button class="btn-control btn-consultar" onclick="consultarLibro()">Consultar</button>
+        <button class="btn-control btn-prestar"   onclick="prestarLibro()">Prestar</button>
+        <button class="btn-control btn-devolver"  onclick="devolverLibro()">Devolver</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="section">
+      <div class="section-label">Resultado</div>
+      <p id="resultado"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

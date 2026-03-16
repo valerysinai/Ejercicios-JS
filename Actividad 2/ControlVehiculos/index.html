@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Vehículos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="icon">🚗</div>
+      <div>
+        <h2>Control de Vehículos</h2>
+        <p>Registra vehículos y controla su velocidad</p>
+      </div>
+    </div>
+
+    <!-- Registrar vehículo -->
+    <div class="section">
+      <div class="section-label">Registrar Vehículo</div>
+      <div class="input-row">
+        <input type="text" id="nombreVehiculo" placeholder="Placa o nombre del vehículo">
+        <button class="btn-register" onclick="registrarVehiculo()">Registrar</button>
+      </div>
+    </div>
+
+    <!-- Seleccionar y controlar -->
+    <div class="section">
+      <div class="section-label">Seleccionar Vehículo</div>
+      <select id="vehiculoSeleccionado"></select>
+
+      <!-- Velocímetro visual -->
+      <div class="speed-display" id="speedDisplay" style="display:none;">
+        <div>
+          <div class="speed-label">Velocidad actual</div>
+          <div class="speed-bar-wrap">
+            <div class="speed-bar" id="speedBar"></div>
+          </div>
+        </div>
+        <div class="speed-value" id="speedValue">0 km/h</div>
+      </div>
+
+      <div class="controls-grid">
+        <button class="btn-control btn-acelerar" onclick="acelerar()">▲ Acelerar</button>
+        <button class="btn-control btn-frenar"   onclick="frenar()">▼ Frenar</button>
+        <button class="btn-control btn-estado"   onclick="mostrarEstado()">Estado</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="section">
+      <div class="section-label">Resultado</div>
+      <p id="resultado"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Estudiantes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="icon">🎓</div>
+      <div>
+        <h2>Registro de Estudiantes</h2>
+        <p>Registra notas y consulta el estado académico</p>
+      </div>
+    </div>
+
+    <!-- Registrar -->
+    <div class="section">
+      <div class="section-label">Registrar Estudiante</div>
+      <div class="input-grid">
+        <div class="full">
+          <input type="text" id="nombreEstudiante" placeholder="Nombre completo">
+        </div>
+        <input type="number" id="edadEstudiante" placeholder="Edad">
+        <input type="number" step="0.1" id="notaEstudiante" placeholder="Nota final (0–5)">
+      </div>
+      <button class="btn-primary" onclick="registrarEstudiante()">Registrar Estudiante</button>
+    </div>
+
+    <!-- Consultar -->
+    <div class="section">
+      <div class="section-label">Consultar Estudiante</div>
+      <select id="estudianteSeleccionado"></select>
+      <button class="btn-secondary" onclick="mostrarEstudiante()">Mostrar Información</button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="section">
+      <div class="section-label">Resultado</div>
+      <p id="resultado"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

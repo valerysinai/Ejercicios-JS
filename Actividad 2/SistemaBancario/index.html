@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Cuentas Bancarias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="icon">🏦</div>
+      <h2>Sistema de Cuentas Bancarias</h2>
+      <p>Gestiona clientes, depósitos y retiros</p>
+    </div>
+
+    <!-- Crear cliente -->
+    <div class="section">
+      <div class="section-label">Crear Cliente</div>
+      <div class="field">
+        <input type="text" id="nombreCliente" placeholder="Nombre del cliente">
+      </div>
+      <button onclick="crearCuenta()">Crear Cuenta</button>
+    </div>
+
+    <!-- Operaciones -->
+    <div class="section">
+      <div class="section-label">Operaciones</div>
+      <div class="field">
+        <select id="clienteSeleccionado"></select>
+      </div>
+      <div class="field">
+        <input type="number" id="monto" placeholder="Monto">
+      </div>
+      <div class="btn-row">
+        <button onclick="depositar()">Depositar</button>
+        <button onclick="retirar()">Retirar</button>
+        <button onclick="consultarSaldo()">Consultar</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="section">
+      <div class="section-label">Resultado</div>
+      <p id="resultado"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

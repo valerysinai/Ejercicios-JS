@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Inventario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="icon">📦</div>
+      <div>
+        <h2>Sistema de Inventario</h2>
+        <p>Registra y consulta productos fácilmente</p>
+      </div>
+    </div>
+
+    <!-- Registrar producto -->
+    <div class="section">
+      <div class="section-label">Registrar Producto</div>
+      <div class="input-grid">
+        <div class="full">
+          <input type="text" id="nombreProducto" placeholder="Nombre del producto">
+        </div>
+        <input type="number" id="precioProducto" placeholder="Precio ($)">
+        <input type="number" id="cantidadProducto" placeholder="Cantidad">
+      </div>
+      <button class="btn-primary" onclick="registrarProducto()">Registrar Producto</button>
+    </div>
+
+    <!-- Consultar producto -->
+    <div class="section">
+      <div class="section-label">Consultar Producto</div>
+      <select id="productoSeleccionado"></select>
+      <div class="btn-row">
+        <button class="btn-secondary btn-teal" onclick="consultarProducto()">Ver Información</button>
+        <button class="btn-secondary btn-amber" onclick="valorInventario()">Valor Total</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="section">
+      <div class="section-label">Resultado</div>
+      <p id="resultado"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

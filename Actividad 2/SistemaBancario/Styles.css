@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+
+/* ── Variables ───────────────────────────────────────────── */
+:root {
+  --bg:         #f7f8fa;
+  --surface:    #ffffff;
+  --surface-2:  #f2f4f7;
+  --border:     rgba(0,0,0,0.08);
+  --border-md:  rgba(0,0,0,0.13);
+  --text:       #111318;
+  --text-muted: #6b7280;
+  --text-hint:  #9ca3af;
+  --accent:     #4f6ef7;
+  --accent-bg:  #eef1fe;
+  --green:      #16a34a;
+  --green-bg:   #f0fdf4;
+  --green-bd:   #bbf7d0;
+  --red:        #dc2626;
+  --red-bg:     #fef2f2;
+  --red-bd:     #fecaca;
+  --radius-sm:  6px;
+  --radius:     10px;
+  --radius-lg:  14px;
+  --shadow:     0 4px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  --transition: 0.18s ease;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100vh; }
+
+/* ── Page ────────────────────────────────────────────────── */
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1rem 4rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Card container ──────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.card-header {
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(150deg, #f5f7ff 0%, #ffffff 60%);
+}
+
+.card-header .icon {
+  width: 42px;
+  height: 42px;
+  background: var(--accent-bg);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 20px;
+}
+
+.card-header h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.card-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ── Sections ────────────────────────────────────────────── */
+.section {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-child { border-bottom: none; }
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-hint);
+  margin-bottom: 0.9rem;
+}
+
+/* ── Inputs ──────────────────────────────────────────────── */
+.field { margin-bottom: 0.75rem; }
+.field:last-child { margin-bottom: 0; }
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  font-family: 'Geist', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-md);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input::placeholder { color: var(--text-hint); }
+
+input:hover, select:hover { border-color: rgba(0,0,0,0.22); }
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79,110,247,0.12);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  font-family: 'Geist', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.5rem;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+}
+
+button:active { transform: scale(0.97); }
+
+button[onclick="crearCuenta()"] {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  margin-top: 0.75rem;
+  box-shadow: 0 1px 2px rgba(79,110,247,0.3);
+}
+
+button[onclick="crearCuenta()"]:hover {
+  background: #3d5ce0;
+  box-shadow: 0 3px 8px rgba(79,110,247,0.35);
+  transform: translateY(-1px);
+}
+
+button[onclick="depositar()"] {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-bd);
+}
+
+button[onclick="depositar()"]:hover { background: #dcfce7; border-color: #86efac; }
+
+button[onclick="retirar()"] {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-bd);
+}
+
+button[onclick="retirar()"]:hover { background: #fee2e2; border-color: #fca5a5; }
+
+button[onclick="consultarSaldo()"] {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border-md);
+}
+
+button[onclick="consultarSaldo()"]:hover { background: #e9ecf0; color: var(--text); }
+
+/* ── Resultado ───────────────────────────────────────────── */
+#resultado {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  min-height: 2.8rem;
+  transition: all 0.25s ease;
+}
+
+#resultado:empty::before {
+  content: 'Los resultados aparecerán aquí…';
+  color: var(--text-hint);
+}
+
+/* ── Misc ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+::selection { background: rgba(79,110,247,0.15); }
